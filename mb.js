@@ -2382,6 +2382,7 @@ function MacroIcons(el,iHTMLInner){
     ["Lotus","🪷"],
     ["LoveLetter","💌"],
     ["Harp",":Lyre:"],
+    ["Machetes",":Machetes:"],
     ["Magic","✨"],
     ["Magnifier","🔍"],
     ["MaidOutfit",":MaidOutfit:"],
