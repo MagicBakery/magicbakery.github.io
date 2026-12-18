@@ -6646,6 +6646,11 @@
 				return true;
 			} else if (command === 'STAGE') {
 				StageSet(tail1); return true;
+			} else if (command === 'STAGEMISSING'){
+				if(StageMissing()){
+					ScriptGoto(arg1.oneOf().trim());
+				}
+				return true;
 			} else if (command === 'TIMER') {
 				ScriptTimer(arg1, arg2, arg3); return true;
 			} else if (command === 'WAIT') {
@@ -7745,6 +7750,20 @@
 			const stageIsShowing = document.querySelector('.stage-area.active') ? true : false;
 			const stageIsSuspended = document.querySelector('.stage-area.suspended') ? true : false;
 			return stageIsShowing || stageIsSuspended;
+		}
+		function StageMissing(){
+			// 20261217: Evelyn: Returns True if the stage is blank.
+			const stage = Stage();
+			if (!stage) return true;
+			const bg = getComputedStyle(stage).backgroundImage;
+			if (!bg || bg === "none") return true;
+			const match = bg.match(/url\(["']?(.*?)["']?\)/i);
+			if (!match) return true;
+			const raw = match[1].trim();
+			if (!raw) return true;
+			// Browsers can resolve url("") to the current document URL.
+			const resolved = new URL(raw, document.baseURI).href;
+			return resolved === document.location.href;
 		}
 		function StageSuspend() {
 			// 20260212: Arcacia: Suspend the stage to return to development view.
